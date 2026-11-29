@@ -3,13 +3,13 @@ import { CONTACT_STATUS_LABELS, type ContactStatus } from "@/lib/types";
 
 const STATUS_VARIANT: Record<
   ContactStatus,
-  "default" | "secondary" | "outline" | "destructive"
+  "default" | "secondary" | "outline" | "destructive" | "success" | "warning"
 > = {
   prospect: "outline",
   contacted: "secondary",
-  awaiting_reply: "secondary",
-  in_conversation: "default",
-  booked: "default",
+  awaiting_reply: "warning",
+  in_conversation: "warning",
+  booked: "success",
   declined: "outline",
   bounced: "destructive",
 };

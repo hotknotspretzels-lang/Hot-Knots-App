@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Checklist } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
 import { ChecklistProgress } from "./checklist-progress";
 import { CreateChecklistDialog } from "./create-checklist-dialog";
 import { DeleteChecklistDialog } from "./delete-checklist-dialog";
@@ -29,17 +30,12 @@ export default async function ChecklistsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Checklists</h1>
-          <p className="text-sm text-muted-foreground">
-            Load-out, opening, closing, and prep. Check items off on site, then reset the list for
-            the next event.
-          </p>
-        </div>
-        <CreateChecklistDialog />
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Checklists"
+        description="Load-out, opening, closing, and prep. Check items off on site, then reset the list for the next event."
+        actions={<CreateChecklistDialog />}
+      />
 
       {loadError ? (
         <p role="alert" className="text-sm text-destructive">

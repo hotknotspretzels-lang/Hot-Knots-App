@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { ChevronRight } from "lucide-react";
+import { Card, CardAction, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { DipRecipe } from "@/lib/cookbook";
 import { DipDetail } from "./dip-detail";
@@ -24,6 +25,14 @@ export function DipRecipeList({ recipes }: { recipes: DipRecipe[] }) {
             >
               <CardTitle>{recipe.name}</CardTitle>
               <CardDescription>{recipe.category}</CardDescription>
+              <CardAction>
+                <ChevronRight
+                  className={cn(
+                    "size-4 text-muted-foreground transition-transform",
+                    selected && "rotate-90",
+                  )}
+                />
+              </CardAction>
             </CardHeader>
             {selected ? <DipDetail recipe={recipe} /> : null}
           </Card>

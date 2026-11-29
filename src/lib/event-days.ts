@@ -17,8 +17,16 @@ export function formatTimeRange(
   return to ? `Until ${to}` : null;
 }
 
+function formatDay(value: string): string {
+  return new Date(`${value}T00:00:00`).toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 export function formatDateRange(start: string, end: string | null): string {
-  const from = new Date(start + "T00:00:00").toLocaleDateString();
+  const from = formatDay(start);
   if (!end || end === start) return from;
-  return `${from} – ${new Date(end + "T00:00:00").toLocaleDateString()}`;
+  return `${from} – ${formatDay(end)}`;
 }

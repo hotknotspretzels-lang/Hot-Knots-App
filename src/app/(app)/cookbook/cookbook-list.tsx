@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronRight } from "lucide-react";
+import { Card, CardAction, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { Recipe } from "@/lib/cookbook";
 import { RecipeDetail } from "./recipe-detail";
@@ -23,6 +24,14 @@ export function CookbookList({ recipes }: { recipes: Recipe[] }) {
               onClick={() => setSelectedId(selected ? null : recipe.id)}
             >
               <CardTitle>{recipe.name}</CardTitle>
+              <CardAction>
+                <ChevronRight
+                  className={cn(
+                    "size-4 text-muted-foreground transition-transform",
+                    selected && "rotate-90",
+                  )}
+                />
+              </CardAction>
             </CardHeader>
             {selected ? <RecipeDetail recipe={recipe} /> : null}
           </Card>

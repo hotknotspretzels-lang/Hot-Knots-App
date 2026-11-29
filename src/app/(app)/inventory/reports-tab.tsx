@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { KpiGrid, formatMoney } from "@/components/kpi-grid";
 import {
   Select,
   SelectContent,
@@ -117,45 +117,24 @@ export function ReportsTab({
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm text-muted-foreground">
-                  Theoretical cost
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-2xl font-semibold">
-                ${totalTheoreticalCost.toFixed(2)}
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm text-muted-foreground">
-                  Actual cost
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-2xl font-semibold">
-                ${totalActualCost.toFixed(2)}
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-sm text-muted-foreground">
-                  Overall variance
-                </CardTitle>
-              </CardHeader>
-              <CardContent
-                className={cn(
-                  "text-2xl font-semibold",
-                  overallVariancePercent != null && overallVariancePercent > 0 && "text-destructive",
-                )}
-              >
-                {overallVariancePercent != null
-                  ? `${overallVariancePercent > 0 ? "+" : ""}${overallVariancePercent.toFixed(1)}%`
-                  : "—"}
-              </CardContent>
-            </Card>
-          </div>
+          <KpiGrid
+            items={[
+              { label: "Theoretical cost", value: formatMoney(totalTheoreticalCost) },
+              { label: "Actual cost", value: formatMoney(totalActualCost) },
+              {
+                label: "Variance",
+                value:
+                  overallVariancePercent != null
+                    ? `${overallVariancePercent > 0 ? "+" : ""}${overallVariancePercent.toFixed(1)}%`
+                    : "—",
+                tone:
+                  overallVariancePercent != null && overallVariancePercent > 0
+                    ? "down"
+                    : undefined,
+                hint: "Actual vs theoretical",
+              },
+            ]}
+          />
 
           <Table>
             <TableHeader>

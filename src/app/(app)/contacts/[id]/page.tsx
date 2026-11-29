@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -12,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { BackLink, PageHeader } from "@/components/page-header";
 import { ContactDialog } from "../contact-dialog";
 import { ContactStatusBadge } from "../contact-status-badge";
 import { deleteContact } from "../actions";
@@ -37,7 +37,9 @@ function DetailItem({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+      <dt className="text-[11px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
+        {label}
+      </dt>
       <dd className="text-sm">{children}</dd>
     </div>
   );
@@ -92,13 +94,8 @@ export default async function ContactDetailPage({
   if (error) {
     return (
       <div className="flex flex-col gap-3">
-        <Link
-          href="/contacts"
-          className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-        >
-          Contacts
-        </Link>
-        <h1 className="text-2xl font-semibold">Contact</h1>
+        <BackLink href="/contacts">Contacts</BackLink>
+        <h1 className="text-[1.7rem] font-bold tracking-tight">Contact</h1>
         <p role="alert" className="text-sm text-destructive">
           {error.message}
         </p>
@@ -113,34 +110,29 @@ export default async function ContactDetailPage({
   const subtitle = [contact.title, contact.business_name].filter(Boolean).join(" · ");
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-col gap-2">
-          <Link
-            href="/contacts"
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-          >
-            Contacts
-          </Link>
-          <h1 className="text-2xl font-semibold">{contact.name}</h1>
-          {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline">
-              {CONTACT_TYPE_LABELS[contact.contact_type] ?? contact.contact_type}
-            </Badge>
-            <ContactStatusBadge status={contact.status} />
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <ContactDialog contact={contact} />
-          <form action={deleteContact}>
-            <input type="hidden" name="id" value={contact.id} />
-            <input type="hidden" name="redirect_to" value="/contacts" />
-            <Button variant="destructive" size="sm" type="submit">
-              Delete
-            </Button>
-          </form>
-        </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        eyebrow={<BackLink href="/contacts">Contacts</BackLink>}
+        title={contact.name}
+        description={subtitle || undefined}
+        actions={
+          <>
+            <ContactDialog contact={contact} />
+            <form action={deleteContact}>
+              <input type="hidden" name="id" value={contact.id} />
+              <input type="hidden" name="redirect_to" value="/contacts" />
+              <Button variant="destructive" size="sm" type="submit">
+                Delete
+              </Button>
+            </form>
+          </>
+        }
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge variant="outline">
+          {CONTACT_TYPE_LABELS[contact.contact_type] ?? contact.contact_type}
+        </Badge>
+        <ContactStatusBadge status={contact.status} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">

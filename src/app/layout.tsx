@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Hot Knots",
-    statusBarStyle: "default",
+    statusBarStyle: "black",
   },
   icons: {
     icon: [
@@ -37,10 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf4e4" },
-    { media: "(prefers-color-scheme: dark)", color: "#2b1810" },
-  ],
+  themeColor: "#3c2418",
 };
 
 export default function RootLayout({

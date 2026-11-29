@@ -40,7 +40,7 @@ export function InquiryCard({
         render={
           <button
             type="button"
-            className="flex w-full items-center gap-3 rounded-xl border bg-card p-4 text-left active:bg-muted/50"
+            className="flex w-full items-center gap-3 rounded-2xl bg-card px-4 py-3.5 text-left shadow-card ring-1 ring-foreground/[0.06] active:bg-muted/70"
           />
         }
       >

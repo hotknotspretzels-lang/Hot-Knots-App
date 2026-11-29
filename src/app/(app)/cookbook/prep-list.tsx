@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { ChevronRight } from "lucide-react";
+import { Card, CardAction, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { PrepCalculator } from "@/lib/cookbook";
 import { PrepDetail } from "./prep-detail";
@@ -24,6 +25,14 @@ export function PrepCalculatorList({ items }: { items: PrepCalculator[] }) {
             >
               <CardTitle>{item.name}</CardTitle>
               <CardDescription>{item.category}</CardDescription>
+              <CardAction>
+                <ChevronRight
+                  className={cn(
+                    "size-4 text-muted-foreground transition-transform",
+                    selected && "rotate-90",
+                  )}
+                />
+              </CardAction>
             </CardHeader>
             {selected ? <PrepDetail item={item} /> : null}
           </Card>

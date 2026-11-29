@@ -11,13 +11,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
+import { ListRow } from "@/components/list-row";
+import { PageHeader } from "@/components/page-header";
+import { StatusPill, type StatusTone } from "@/components/status-pill";
 import { AddEventDialog } from "./add-event-dialog";
 
-const STATUS_VARIANT: Record<Event["status"], "default" | "secondary" | "outline"> = {
-  planned: "outline",
-  completed: "default",
-  cancelled: "secondary",
+const STATUS_TONE: Record<Event["status"], StatusTone> = {
+  planned: "brand",
+  completed: "success",
+  cancelled: "neutral",
 };
 
 export default async function EventsPage() {
@@ -31,17 +33,35 @@ export default async function EventsPage() {
   const contactList = (contacts ?? []) as Contact[];
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Events</h1>
-          <p className="text-sm text-muted-foreground">
-            Every festival, catering gig, and market you've worked or booked.
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Events"
+        description="Every festival, catering gig, and market you've worked or booked."
+        actions={<AddEventDialog contacts={contactList} />}
+      />
+
+      <div className="overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-foreground/[0.06] md:hidden">
+        {eventList.length === 0 ? (
+          <p className="px-4 py-8 text-center text-sm text-muted-foreground">
+            No events yet. Add your first event to start logging sales.
           </p>
-        </div>
-        <AddEventDialog contacts={contactList} />
+        ) : (
+          eventList.map((event) => (
+            <ListRow
+              key={event.id}
+              href={`/events/${event.id}`}
+              kicker={formatDateRange(event.event_date, event.end_date)}
+              title={event.name}
+              meta={[EVENT_TYPE_LABELS[event.event_type], event.location].filter(Boolean).join(" · ")}
+              trailing={
+                <StatusPill tone={STATUS_TONE[event.status]}>{event.status}</StatusPill>
+              }
+            />
+          ))
+        )}
       </div>
 
+      <div className="hidden md:block">
       <Table>
         <TableHeader>
           <TableRow>
@@ -75,15 +95,14 @@ export default async function EventsPage() {
                 <TableCell>{EVENT_TYPE_LABELS[event.event_type]}</TableCell>
                 <TableCell>{event.location ?? "—"}</TableCell>
                 <TableCell>
-                  <Badge variant={STATUS_VARIANT[event.status]}>
-                    {event.status}
-                  </Badge>
+                  <StatusPill tone={STATUS_TONE[event.status]}>{event.status}</StatusPill>
                 </TableCell>
               </TableRow>
             ))
           )}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 }

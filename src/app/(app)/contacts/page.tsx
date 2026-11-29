@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ListRow } from "@/components/list-row";
+import { PageHeader } from "@/components/page-header";
 import { ContactDialog } from "./contact-dialog";
 import { ContactFilters } from "./contact-filters";
 import { ContactStatusBadge } from "./contact-status-badge";
@@ -49,16 +51,12 @@ export default async function ContactsPage({
   const filtered = Boolean(contactType || contactStatus);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Contacts</h1>
-          <p className="text-sm text-muted-foreground">
-            Venues, organizers, vendors, and other booking contacts. Open a name
-            for the full record.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Contacts"
+        description="Venues, organizers, vendors, and other booking contacts. Open a name for the full record."
+        actions={
+          <div className="flex flex-wrap gap-2">
           <Suspense
             fallback={
               <div className="flex gap-2" aria-hidden="true">
@@ -70,14 +68,36 @@ export default async function ContactsPage({
             <ContactFilters />
           </Suspense>
           <ContactDialog />
-        </div>
-      </div>
+          </div>
+        }
+      />
 
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error.message}
         </p>
       ) : (
+        <>
+        <div className="overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-foreground/[0.06] md:hidden">
+          {contactList.length === 0 ? (
+            <p className="px-4 py-8 text-center text-sm text-muted-foreground">
+              {filtered
+                ? "No contacts match these filters."
+                : "No contacts yet. Add your first one to get started."}
+            </p>
+          ) : (
+            contactList.map((contact) => (
+              <ListRow
+                key={contact.id}
+                href={`/contacts/${contact.id}`}
+                title={contact.name}
+                meta={[contact.business_name, contact.email].filter(Boolean).join(" · ") || null}
+                trailing={<ContactStatusBadge status={contact.status} />}
+              />
+            ))
+          )}
+        </div>
+        <div className="hidden md:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -148,6 +168,8 @@ export default async function ContactsPage({
             )}
           </TableBody>
         </Table>
+        </div>
+        </>
       )}
     </div>
   );

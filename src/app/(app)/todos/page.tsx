@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import type { TodoCategory, TodoItem } from "@/lib/types";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
 import { AddCategoryDialog } from "./add-category-dialog";
 import { AddItemForm } from "./add-item-form";
 import { DeleteCategoryButton } from "./delete-category-button";
@@ -32,16 +33,12 @@ export default async function TodosPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">To-Do</h1>
-          <p className="text-sm text-muted-foreground">
-            Check things off and they disappear.
-          </p>
-        </div>
-        <AddCategoryDialog />
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="To-Do"
+        description="Check things off and they disappear."
+        actions={<AddCategoryDialog />}
+      />
 
       {categoryList.length === 0 ? (
         <p className="text-sm text-muted-foreground">

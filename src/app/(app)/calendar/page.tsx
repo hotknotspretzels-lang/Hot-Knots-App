@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight, Plus, Smartphone, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type {
   CalendarTask,
@@ -12,14 +13,23 @@ import { SOCIAL_PLATFORM_LABELS } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { formatTimeRange } from "@/lib/event-days";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
+import { SectionLabel } from "@/components/section-label";
+import { StatusPill, type StatusTone } from "@/components/status-pill";
 import { CalendarNav } from "./calendar-nav";
 import { AddCalendarItemDialog } from "./add-calendar-item-dialog";
 import { deleteCalendarTask, toggleCalendarTaskDone } from "./actions";
 
 const STATUS_CLASSES: Record<EventStatus, string> = {
   planned: "bg-primary/10 text-primary",
-  completed: "bg-primary text-primary-foreground",
+  completed: "bg-success-soft text-success",
   cancelled: "bg-muted text-muted-foreground line-through",
+};
+
+const STATUS_TONE: Record<EventStatus, StatusTone> = {
+  planned: "brand",
+  completed: "success",
+  cancelled: "neutral",
 };
 
 type EventDayWithEvent = EventDay & { events: Event };
@@ -142,25 +152,21 @@ export default async function CalendarPage({
     selectedStrategyItems.length > 0;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Calendar</h1>
-          <p className="text-sm text-muted-foreground">
-            Your event schedule and internal to-dos — click any day to add
-            something.
-          </p>
-        </div>
-        <CalendarNav monthLabel={monthLabel} year={year} monthIndex={monthIndex} />
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Calendar"
+        description="Your event schedule and internal to-dos. Tap a day to see it, or add something new."
+        actions={<CalendarNav monthLabel={monthLabel} year={year} monthIndex={monthIndex} />}
+      />
 
-      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border bg-border">
+      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-2xl bg-border shadow-card ring-1 ring-foreground/[0.06]">
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
           <div
             key={d}
-            className="bg-muted px-2 py-1 text-center text-xs font-medium text-muted-foreground"
+            className="bg-muted px-1 py-2 text-center text-[10px] font-bold tracking-[0.12em] text-muted-foreground uppercase"
           >
-            {d}
+            {d.slice(0, 1)}
+            <span className="hidden sm:inline">{d.slice(1)}</span>
           </div>
         ))}
         {days.map((day) => {
@@ -176,7 +182,7 @@ export default async function CalendarPage({
             <div
               key={key}
               className={cn(
-                "flex min-h-28 flex-col gap-1 bg-background p-2",
+                "flex min-h-16 flex-col gap-1 bg-card p-1 md:min-h-28 md:p-2",
                 !inMonth && "bg-muted/30",
                 isSelected && "ring-1 ring-inset ring-primary/40",
               )}
@@ -185,9 +191,9 @@ export default async function CalendarPage({
                 <Link
                   href={`/calendar?month=${monthKey}&day=${key}`}
                   className={cn(
-                    "flex size-5 items-center justify-center rounded-full text-xs transition-colors",
+                    "flex size-6 items-center justify-center rounded-full text-xs transition-colors",
                     isToday
-                      ? "bg-destructive font-semibold text-destructive-foreground"
+                      ? "bg-primary font-semibold text-primary-foreground"
                       : inMonth
                         ? "text-foreground"
                         : "text-muted-foreground",
@@ -196,7 +202,7 @@ export default async function CalendarPage({
                       "bg-primary font-semibold text-primary-foreground",
                     isSelected &&
                       isToday &&
-                      "ring-2 ring-primary ring-offset-1 ring-offset-background",
+                      "ring-2 ring-brand-gold ring-offset-1 ring-offset-card",
                   )}
                 >
                   {day.getDate()}
@@ -208,14 +214,22 @@ export default async function CalendarPage({
                     <Button
                       variant="ghost"
                       size="icon-xs"
-                      className="text-muted-foreground"
+                      className="hidden text-muted-foreground md:inline-flex"
+                      aria-label={`Add on ${key}`}
                     >
-                      +
+                      <Plus />
                     </Button>
                   }
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="mt-0.5 flex justify-center gap-0.5 md:hidden">
+                {dayEvents.length > 0 ? <span className="size-1.5 rounded-full bg-primary" /> : null}
+                {dayTasks.length > 0 ? <span className="size-1.5 rounded-full bg-brand-gold" /> : null}
+                {dayStrategyItems.length > 0 ? (
+                  <span className="size-1.5 rounded-full bg-foreground/35" />
+                ) : null}
+              </div>
+              <div className="hidden flex-col gap-1 md:flex">
                 {dayEvents.map((d) => {
                   const e = d.events;
                   const tooltip = [
@@ -243,9 +257,10 @@ export default async function CalendarPage({
                   <span
                     key={s.id}
                     title={`${SOCIAL_PLATFORM_LABELS[s.platform]}: ${s.content_idea}`}
-                    className="truncate rounded border border-dashed px-1.5 py-0.5 text-xs text-muted-foreground"
+                    className="flex items-center gap-1 truncate rounded border border-dashed px-1.5 py-0.5 text-xs text-muted-foreground"
                   >
-                    📱 {s.content_idea}
+                    <Smartphone className="size-3 shrink-0" />
+                    <span className="truncate">{s.content_idea}</span>
                   </span>
                 ))}
                 {dayTasks.map((t) => {
@@ -279,10 +294,10 @@ export default async function CalendarPage({
                         <input type="hidden" name="id" value={t.id} />
                         <button
                           type="submit"
-                          title="Delete"
-                          className="hidden shrink-0 text-muted-foreground hover:text-foreground group-hover/task:block"
+                          aria-label="Delete task"
+                          className="shrink-0 rounded-full p-0.5 text-muted-foreground hover:text-foreground"
                         >
-                          ×
+                          <Trash2 className="size-3" />
                         </button>
                       </form>
                     </div>
@@ -294,23 +309,40 @@ export default async function CalendarPage({
         })}
       </div>
 
-      <div className="flex flex-col gap-3 rounded-lg border p-4">
+      <section className="overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-foreground/[0.06]">
         {!dayParam && (
-          <p className="text-sm text-muted-foreground">
-            Click a day above to see its schedule.
+          <p className="p-4 text-sm text-muted-foreground">
+            Tap a day above to see its schedule.
           </p>
         )}
         {dayParam && (
           <>
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">{selectedDateLabel}</h2>
-              <Link
-                href={`/calendar?month=${monthKey}`}
-                className="text-sm text-muted-foreground hover:text-foreground"
-              >
-                Clear
-              </Link>
+            <div className="flex items-center justify-between gap-3 bg-[color-mix(in_oklch,var(--brand-gold),white_78%)] px-4 py-3">
+              <div>
+                <SectionLabel className="text-brand-ink/70">
+                  {dayParam === todayKey ? "Today" : "Selected day"}
+                </SectionLabel>
+                <h2 className="text-base font-bold tracking-tight">{selectedDateLabel}</h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <AddCalendarItemDialog
+                  defaultDate={dayParam}
+                  contacts={contactList}
+                  trigger={
+                    <Button size="sm" variant="outline" className="bg-white/70">
+                      Add
+                    </Button>
+                  }
+                />
+                <Link
+                  href={`/calendar?month=${monthKey}`}
+                  className="text-sm font-semibold text-brand-ink/70 hover:text-brand-ink"
+                >
+                  Clear
+                </Link>
+              </div>
             </div>
+            <div className="flex flex-col gap-2 p-3">
             {!hasSelectedItems && (
               <p className="text-sm text-muted-foreground">
                 Nothing scheduled for this day.
@@ -331,10 +363,10 @@ export default async function CalendarPage({
                     <Link
                       key={d.id}
                       href={`/events/${e.id}`}
-                      className="flex items-center justify-between gap-2 rounded-md border p-2 hover:bg-muted/50"
+                      className="flex items-center gap-3 rounded-xl px-2 py-2.5 hover:bg-muted"
                     >
-                      <div className="min-w-0">
-                        <div className="truncate text-sm font-medium">
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-semibold">
                           {e.name}
                         </div>
                         {subtitle && (
@@ -343,14 +375,8 @@ export default async function CalendarPage({
                           </div>
                         )}
                       </div>
-                      <span
-                        className={cn(
-                          "shrink-0 rounded px-1.5 py-0.5 text-xs",
-                          STATUS_CLASSES[e.status],
-                        )}
-                      >
-                        {e.status}
-                      </span>
+                      <StatusPill tone={STATUS_TONE[e.status]}>{e.status}</StatusPill>
+                      <ChevronRight className="size-4 shrink-0 text-muted-foreground/70" />
                     </Link>
                   );
                 })}
@@ -368,7 +394,7 @@ export default async function CalendarPage({
                   return (
                     <div
                       key={t.id}
-                      className="group/task flex items-center justify-between gap-2 rounded-md border border-dashed p-2"
+                      className="group/task flex items-center justify-between gap-2 rounded-xl border border-dashed px-3 py-2.5"
                     >
                       <div className="min-w-0 flex-1">
                         <form action={toggleCalendarTaskDone}>
@@ -405,10 +431,10 @@ export default async function CalendarPage({
                         <input type="hidden" name="id" value={t.id} />
                         <button
                           type="submit"
-                          title="Delete"
-                          className="hidden shrink-0 text-muted-foreground hover:text-foreground group-hover/task:block"
+                          aria-label="Delete task"
+                          className="shrink-0 rounded-full p-1 text-muted-foreground hover:text-foreground"
                         >
-                          ×
+                          <Trash2 className="size-3.5" />
                         </button>
                       </form>
                     </div>
@@ -421,10 +447,11 @@ export default async function CalendarPage({
                 {selectedStrategyItems.map((s) => (
                   <div
                     key={s.id}
-                    className="rounded-md border border-dashed p-2"
+                    className="rounded-xl border border-dashed px-3 py-2.5"
                   >
-                    <div className="text-xs font-medium text-muted-foreground">
-                      📱 {SOCIAL_PLATFORM_LABELS[s.platform]}
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      <Smartphone className="size-3.5" />
+                      {SOCIAL_PLATFORM_LABELS[s.platform]}
                     </div>
                     <div className="text-sm">{s.content_idea}</div>
                     {(s.status || s.notes) && (
@@ -436,9 +463,10 @@ export default async function CalendarPage({
                 ))}
               </div>
             )}
+            </div>
           </>
         )}
-      </div>
+      </section>
     </div>
   );
 }

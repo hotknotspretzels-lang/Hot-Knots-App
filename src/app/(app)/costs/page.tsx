@@ -10,9 +10,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BarStat } from "@/components/charts";
+import { KpiGrid, formatMoney } from "@/components/kpi-grid";
+import { PageHeader } from "@/components/page-header";
 import { CostsFilters } from "./costs-filters";
 import { AddExpenseDialog } from "./add-expense-dialog";
 import { deleteExpense } from "./actions";
@@ -64,58 +65,26 @@ export default async function CostsPage({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Costs</h1>
-          <p className="text-sm text-muted-foreground">
-            Non-food expenses and true cost of goods sold.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <CostsFilters />
-          <AddExpenseDialog events={eventList} />
-        </div>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Costs"
+        description="Non-food expenses and true cost of goods sold."
+        actions={
+          <>
+            <CostsFilters />
+            <AddExpenseDialog events={eventList} />
+          </>
+        }
+      />
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">Food cost</CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${foodCost.toFixed(2)}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Direct event expenses
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${directEventExpenses.toFixed(2)}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">Overhead</CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${overhead.toFixed(2)}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Total true cost
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${totalTrueCost.toFixed(2)}
-          </CardContent>
-        </Card>
-      </div>
+      <KpiGrid
+        items={[
+          { label: "Food cost", value: formatMoney(foodCost) },
+          { label: "Event expenses", value: formatMoney(directEventExpenses) },
+          { label: "Overhead", value: formatMoney(overhead) },
+          { label: "True cost", value: formatMoney(totalTrueCost) },
+        ]}
+      />
 
       <BarStat
         title="Expenses by category"

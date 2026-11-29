@@ -27,6 +27,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { KpiGrid, formatMoney } from "@/components/kpi-grid";
+import { BackLink, PageHeader } from "@/components/page-header";
+import { SectionLabel } from "@/components/section-label";
 import { LogSaleDialog } from "./log-sale-dialog";
 import { EditEventForm } from "./edit-event-form";
 import { EditScheduleForm } from "./edit-schedule-form";
@@ -121,97 +124,75 @@ export default async function EventDetailPage({
   const salesPerAttendee = attendance ? totals.net / attendance : null;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">{eventRow.name}</h1>
-          <p className="text-sm text-muted-foreground">
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        eyebrow={<BackLink href="/events">Events</BackLink>}
+        title={eventRow.name}
+        description={
+          <>
             {EVENT_TYPE_LABELS[eventRow.event_type]} ·{" "}
             {formatDateRange(eventRow.event_date, eventRow.end_date)}
             {eventRow.location ? ` · ${eventRow.location}` : ""}
             {contact ? ` · ${contact.name}` : ""}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <LogSaleDialog eventId={eventRow.id} menuItems={menuItemList} />
-          <DeleteEventDialog
-            eventId={eventRow.id}
-            eventName={eventRow.name}
-            transactionCount={totals.count}
-          />
-        </div>
-      </div>
+          </>
+        }
+        actions={
+          <>
+            <LogSaleDialog eventId={eventRow.id} menuItems={menuItemList} />
+            <DeleteEventDialog
+              eventId={eventRow.id}
+              eventName={eventRow.name}
+              transactionCount={totals.count}
+            />
+          </>
+        }
+      />
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Gross sales
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${totals.gross.toFixed(2)}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Net sales
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${totals.net.toFixed(2)}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Transactions
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            {totals.count}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Sales / attendee
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            {salesPerAttendee != null ? `$${salesPerAttendee.toFixed(2)}` : "—"}
-          </CardContent>
-        </Card>
-      </div>
+      <KpiGrid
+        items={[
+          { label: "Gross sales", value: formatMoney(totals.gross) },
+          { label: "Net sales", value: formatMoney(totals.net) },
+          { label: "Transactions", value: String(totals.count) },
+          {
+            label: "Per attendee",
+            value: salesPerAttendee != null ? formatMoney(salesPerAttendee) : "—",
+          },
+        ]}
+      />
 
       <Card>
         <CardHeader>
           <CardTitle>True cost</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-4 sm:grid-cols-4 text-sm">
+        <CardContent className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div>
-            <p className="text-muted-foreground">Food cost</p>
-            <p className="text-lg font-semibold">${foodCost.toFixed(2)}</p>
+            <SectionLabel>Food cost</SectionLabel>
+            <p className="mt-1 text-lg font-bold tabular-nums">{formatMoney(foodCost)}</p>
           </div>
           <div>
-            <p className="text-muted-foreground">
-              Expenses + booth fee
-              {eventRow.booth_fee_percent
-                ? ` (${eventRow.booth_fee_percent}% of sales)`
-                : ""}
-            </p>
-            <p className="text-lg font-semibold">
-              ${(eventExpenses + boothFee).toFixed(2)}
+            <SectionLabel>
+              Expenses + booth
+              {eventRow.booth_fee_percent ? ` · ${eventRow.booth_fee_percent}%` : ""}
+            </SectionLabel>
+            <p className="mt-1 text-lg font-bold tabular-nums">
+              {formatMoney(eventExpenses + boothFee)}
             </p>
           </div>
           <div>
-            <p className="text-muted-foreground">Total true cost</p>
-            <p className="text-lg font-semibold">${trueCost.toFixed(2)}</p>
+            <SectionLabel>Total true cost</SectionLabel>
+            <p className="mt-1 text-lg font-bold tabular-nums">{formatMoney(trueCost)}</p>
           </div>
           <div>
-            <p className="text-muted-foreground">Margin</p>
-            <p className="text-lg font-semibold">${margin.toFixed(2)}</p>
+            <SectionLabel>Margin</SectionLabel>
+            <p
+              className={
+                margin < 0
+                  ? "mt-1 text-lg font-bold text-destructive tabular-nums"
+                  : "mt-1 text-lg font-bold text-success tabular-nums"
+              }
+            >
+              {formatMoney(margin)}
+            </p>
           </div>
         </CardContent>
       </Card>

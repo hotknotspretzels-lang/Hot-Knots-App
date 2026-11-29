@@ -2,6 +2,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { Event, MenuItem } from "@/lib/types";
 import { computeItemRates, suggestPrepQuantities } from "@/lib/prep";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
+import { SectionLabel } from "@/components/section-label";
+import { formatDateRange } from "@/lib/event-days";
 import { PrepControls } from "./prep-controls";
 import { SavePrepPlanForm } from "./save-prep-plan-form";
 import { PrepActualsForm } from "./prep-actuals-form";
@@ -34,11 +37,11 @@ export default async function PrepPage({
 
   if (eventList.length === 0) {
     return (
-      <div className="flex flex-col gap-6">
-        <h1 className="text-2xl font-semibold">Prep</h1>
-        <p className="text-muted-foreground">
-          Add an event first, then come back here to get a prep plan.
-        </p>
+      <div className="flex flex-col gap-5">
+        <PageHeader
+          title="Prep"
+          description="Add an event first, then come back here to get a prep plan."
+        />
       </div>
     );
   }
@@ -133,12 +136,20 @@ export default async function PrepPage({
     .sort((a, b) => (b.suggestedQty ?? 0) - (a.suggestedQty ?? 0));
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Prep</h1>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Prep"
+        description="Prep quantity suggestions based on your normal per-attendee sell-through over the last 3 months."
+      />
+
+      <div className="rounded-2xl bg-[color-mix(in_oklch,var(--brand-gold),white_78%)] px-4 py-4 ring-1 ring-brand-gold/40">
+        <SectionLabel className="text-brand-ink/70">
+          {upcoming && upcoming.id === selectedEvent.id ? "Next up" : "This event"}
+        </SectionLabel>
+        <p className="mt-1 text-lg font-bold tracking-tight">{selectedEvent.name}</p>
         <p className="text-sm text-muted-foreground">
-          Prep quantity suggestions based on your normal per-attendee sell-through
-          over the last 3 months.
+          {formatDateRange(selectedEvent.event_date, selectedEvent.end_date)}
+          {selectedEvent.location ? ` · ${selectedEvent.location}` : ""}
         </p>
       </div>
 
@@ -150,7 +161,9 @@ export default async function PrepPage({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm text-muted-foreground">Basis</CardTitle>
+          <CardTitle className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+            Basis
+          </CardTitle>
         </CardHeader>
         <CardContent className="text-sm">{basisNotes}</CardContent>
       </Card>

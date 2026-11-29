@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Inquiry } from "@/lib/types";
+import { PageHeader } from "@/components/page-header";
 import { InquiriesView, type InquiryListItem } from "./inquiries-view";
 
 function formatTime(time: string | null): string | null {
@@ -35,15 +36,11 @@ export default async function InquiriesPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Inquiries</h1>
-        <p className="text-sm text-muted-foreground">
-          Catering and event inquiries from the public website. This list starts
-          on unread inquiries. Mark them read to clear spam, then open Read to
-          mark any of them unread again.
-        </p>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Inquiries"
+        description="Catering and event inquiries from the public website. This list starts on unread inquiries. Mark them read to clear spam, then open Read to mark any of them unread again."
+      />
       <InquiriesView items={items} />
     </div>
   );
