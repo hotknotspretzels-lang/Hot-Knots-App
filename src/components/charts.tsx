@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Bar,
   BarChart,
@@ -13,6 +14,41 @@ import {
   YAxis,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+function useChartSize() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ width: 320, height: 240 });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setSize({ width: Math.floor(rect.width), height: Math.floor(rect.height) });
+      }
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, size };
+}
+
+function ChartPlot({ children }: { children: ReactNode }) {
+  const { ref, size } = useChartSize();
+  return (
+    <div ref={ref} className="h-full w-full min-w-0">
+      <ResponsiveContainer width={size.width} height={size.height}>
+        {children}
+      </ResponsiveContainer>
+    </div>
+  );
+}
 
 const COLORS = [
   "var(--chart-1)",
@@ -43,12 +79,14 @@ export function BarStat({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm text-muted-foreground">{title}</CardTitle>
+        <CardTitle className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+          {title}
+        </CardTitle>
       </CardHeader>
       <CardContent className="h-64">
-        <ResponsiveContainer width="100%" height="100%">
+        <ChartPlot>
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid stroke="var(--border)" vertical={false} />
             <XAxis
               dataKey={labelKey}
               tick={{ fontSize: 12 }}
@@ -61,9 +99,9 @@ export function BarStat({
             <Tooltip
               formatter={(value) => [formatValue(Number(value)), tooltipLabel]}
             />
-            <Bar dataKey={dataKey} fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
+            <Bar dataKey={dataKey} fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
           </BarChart>
-        </ResponsiveContainer>
+        </ChartPlot>
       </CardContent>
     </Card>
   );
@@ -79,10 +117,12 @@ export function PieStat({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm text-muted-foreground">{title}</CardTitle>
+        <CardTitle className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+          {title}
+        </CardTitle>
       </CardHeader>
       <CardContent className="h-64">
-        <ResponsiveContainer width="100%" height="100%">
+        <ChartPlot>
           <PieChart>
             <Pie
               data={data}
@@ -101,7 +141,7 @@ export function PieStat({
             </Pie>
             <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
           </PieChart>
-        </ResponsiveContainer>
+        </ChartPlot>
       </CardContent>
     </Card>
   );

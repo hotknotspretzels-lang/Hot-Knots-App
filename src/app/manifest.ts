@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Food truck business management",
     start_url: "/calendar",
     display: "standalone",
-    background_color: "#fbf4e4",
-    theme_color: "#c1401e",
+    background_color: "#f4f1eb",
+    theme_color: "#3c2418",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

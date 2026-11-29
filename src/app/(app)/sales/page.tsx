@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { bucketSales, type SalesGranularity } from "@/lib/sales-trends";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarStat } from "@/components/charts";
+import { KpiGrid, formatMoney } from "@/components/kpi-grid";
+import { PageHeader } from "@/components/page-header";
 import { SalesFilters } from "./sales-filters";
 
 const AVG_LABELS: Record<SalesGranularity, string> = {
@@ -61,48 +62,20 @@ export default async function SalesPage({
     : 0;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Sales</h1>
-          <p className="text-sm text-muted-foreground">
-            Sales over time — drill into a single day by the hour, or zoom out
-            by day, week, or month.
-          </p>
-        </div>
-        <SalesFilters />
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Sales"
+        description="Sales over time — drill into a single day by the hour, or zoom out by day, week, or month."
+        actions={<SalesFilters />}
+      />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Total net sales
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${totalValue.toFixed(2)}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              Transactions
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">{totalCount}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm text-muted-foreground">
-              {AVG_LABELS[granularity]}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">
-            ${avgPerBucket.toFixed(2)}
-          </CardContent>
-        </Card>
-      </div>
+      <KpiGrid
+        items={[
+          { label: "Net sales", value: formatMoney(totalValue) },
+          { label: "Transactions", value: String(totalCount) },
+          { label: AVG_LABELS[granularity], value: formatMoney(avgPerBucket) },
+        ]}
+      />
 
       {buckets.every((b) => b.count === 0) ? (
         <p className="text-muted-foreground">No sales in this period yet.</p>

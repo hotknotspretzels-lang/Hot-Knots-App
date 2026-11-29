@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function CalendarNav({
@@ -28,16 +29,16 @@ export function CalendarNav({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="outline" size="sm" onClick={() => go(-1)}>
-        ← Prev
+      <Button variant="outline" size="icon-sm" onClick={() => go(-1)} aria-label="Previous month">
+        <ChevronLeft />
       </Button>
       <Button variant="outline" size="sm" onClick={goToday}>
         Today
       </Button>
-      <Button variant="outline" size="sm" onClick={() => go(1)}>
-        Next →
+      <Button variant="outline" size="icon-sm" onClick={() => go(1)} aria-label="Next month">
+        <ChevronRight />
       </Button>
-      <span className="ml-2 text-sm font-medium">{monthLabel}</span>
+      <span className="text-sm font-bold tracking-tight">{monthLabel}</span>
     </div>
   );
 }

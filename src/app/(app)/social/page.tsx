@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { BarStat } from "@/components/charts";
 import { StrategyDialog } from "./strategy-dialog";
@@ -69,13 +70,11 @@ export default async function SocialPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Social</h1>
-        <p className="text-sm text-muted-foreground">
-          Plan a posting schedule and track engagement on what actually goes out.
-        </p>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Social"
+        description="Plan a posting schedule and track engagement on what actually goes out."
+      />
 
       <Tabs defaultValue="calendar">
         <TabsList>

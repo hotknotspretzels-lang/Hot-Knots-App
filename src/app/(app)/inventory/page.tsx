@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { InventoryCount, InventoryItem, InventoryItemComponent, InventoryTransaction, RecipeComponent } from "@/lib/types";
 import { resolveIngredientCosts } from "@/lib/costing";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageHeader } from "@/components/page-header";
 import { StockTab } from "./stock-tab";
 import { PurchasingTab } from "./purchasing-tab";
 import { ReportsTab } from "./reports-tab";
@@ -38,14 +39,11 @@ export default async function InventoryPage({
   const costMap = resolveIngredientCosts(ingredientList, itemComponentList);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Inventory</h1>
-        <p className="text-sm text-muted-foreground">
-          Stock on hand, purchasing, menu recipes, and actual-vs-theoretical
-          reporting.
-        </p>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Inventory"
+        description="Stock on hand, purchasing, menu recipes, and actual-vs-theoretical reporting."
+      />
 
       <Tabs defaultValue="stock">
         <div className="overflow-x-auto">

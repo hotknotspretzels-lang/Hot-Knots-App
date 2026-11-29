@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import type { EmailAccount, EmailMessage } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { MessageList } from "./message-list";
 import { syncMessages, disconnectAccount } from "./actions";
@@ -42,14 +43,11 @@ export default async function EmailPage({
   const messageList = (messages ?? []) as EmailMessage[];
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Email</h1>
-        <p className="text-sm text-muted-foreground">
-          A read-only mirror of your connected inbox — reply from Gmail directly for
-          now.
-        </p>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Email"
+        description="A read-only mirror of your connected inbox — reply from Gmail directly for now."
+      />
 
       {error ? (
         <Card className="border-destructive/50">

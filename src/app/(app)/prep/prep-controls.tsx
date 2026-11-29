@@ -35,9 +35,9 @@ export function PrepControls({
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <div className="flex flex-col gap-2">
-        <Label className="text-xs">Event</Label>
+    <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-card p-4 shadow-card ring-1 ring-foreground/[0.06]">
+      <div className="flex min-w-40 flex-1 flex-col gap-2">
+        <Label className="text-[11px] font-bold tracking-[0.14em] uppercase">Event</Label>
         <Select
           items={Object.fromEntries(
             events.map((e) => [
@@ -48,7 +48,7 @@ export function PrepControls({
           value={selectedEventId}
           onValueChange={(v) => setParam("event_id", v)}
         >
-          <SelectTrigger className="w-64">
+          <SelectTrigger className="w-full">
             <SelectValue placeholder="Select event" />
           </SelectTrigger>
           <SelectContent>
@@ -61,7 +61,9 @@ export function PrepControls({
         </Select>
       </div>
       <div className="flex flex-col gap-2">
-        <Label className="text-xs">Estimated attendance</Label>
+        <Label className="text-[11px] font-bold tracking-[0.14em] uppercase">
+          Estimated attendance
+        </Label>
         <Input
           type="number"
           min="0"
