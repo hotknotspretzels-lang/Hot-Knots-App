@@ -257,3 +257,94 @@ export function scaleDipRecipe(recipe: DipRecipe, anchorGrams: number): ScaledDi
     cups: totalGrams / recipe.portionGrams,
   };
 }
+
+export interface BlendPreset {
+  label: string;
+  grams: number;
+}
+
+/**
+ * Same baker's-percentage scaling as a dip (anchor weight in, every other
+ * ingredient a percentage of it), but the yield is a shaker batch in grams,
+ * not cups. One batch is `batchGrams` of finished blend.
+ */
+export interface BlendRecipe {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  anchorLabel: string;
+  components: RecipeComponentPct[]; // percent of anchor weight
+  batchGrams: number;
+  presets: BlendPreset[];
+  defaultGrams: number;
+  steps: string[];
+  notes: string[];
+}
+
+export const BLEND_RECIPES: BlendRecipe[] = [
+  {
+    id: "garlic-parm-spice-blend",
+    name: "Garlic Parm Spice Blend (Shaker 2)",
+    category: "Seasonings / Shakers",
+    description:
+      "Serves 1\nThe spice shaker that goes with the plain parm shaker. Garlic-forward, for pretzels fresh out of the butter dunk. One batch makes about 200 g.",
+    anchorLabel: "granulated garlic",
+    components: [
+      { label: "garlic powder", percentOfFlour: 40 },
+      { label: "onion powder", percentOfFlour: 25 },
+      { label: "fine sea salt or popcorn salt", percentOfFlour: 15 },
+      { label: "black pepper, fine (table) grind", percentOfFlour: 10 },
+      { label: "dried parsley flakes", percentOfFlour: 6 },
+      { label: "dried oregano", percentOfFlour: 4 },
+    ],
+    batchGrams: 200,
+    presets: [
+      { label: "1 batch", grams: 100 },
+      { label: "2 batches", grams: 200 },
+    ],
+    defaultGrams: 100,
+    steps: [
+      "Prep the herbs: Pulse the 6 grams dried parsley flakes and 4 grams dried oregano in a spice grinder for 2–3 one-second bursts. You want small flakes, not powder. Whole flakes clog shaker holes.",
+      "Weigh and mix: Weigh the 100 grams granulated garlic, 40 grams garlic powder, 25 grams onion powder, 15 grams fine sea salt or popcorn salt and 10 grams black pepper, fine (table) grind into a bowl. Add the herbs and whisk for about 30 seconds until the color is even.",
+      "Fill and label: Fill a shaker with holes about 1/8 inch wide. Label it with the batch date. Store the rest airtight, away from the steam well and oven.",
+      "Season in order: Butter dunk, then a light coat of spice blend, then the parm shaker. The spice sticks to the wet butter and the parm sits on top where people can see it.",
+    ],
+    notes: [
+      "Granulated garlic is the base on purpose. Powder clumps in the humidity near a butter station; granules flow and give a toastier bite. Shake the shaker before each use, because the heavier salt and pepper settle and the herbs rise. If your butter is salted, cut the salt in half or leave it out, since the parm brings salt too. For a spicy version, add 3–5 g of crushed red pepper.",
+    ],
+  },
+];
+
+export interface ScaledBlendRecipe {
+  anchorGrams: number;
+  componentAmounts: (RecipeComponentPct & { grams: number })[];
+  totalGrams: number;
+  batches: number;
+}
+
+export function scaleBlendRecipe(recipe: BlendRecipe, anchorGrams: number): ScaledBlendRecipe {
+  const scaled = scaleDipRecipe(
+    {
+      id: recipe.id,
+      name: recipe.name,
+      category: recipe.category,
+      description: recipe.description,
+      anchorLabel: recipe.anchorLabel,
+      components: recipe.components,
+      portionGrams: recipe.batchGrams,
+      presets: recipe.presets,
+      defaultGrams: recipe.defaultGrams,
+      steps: recipe.steps,
+      notes: recipe.notes,
+    },
+    anchorGrams,
+  );
+
+  return {
+    anchorGrams: scaled.anchorGrams,
+    componentAmounts: scaled.componentAmounts,
+    totalGrams: scaled.totalGrams,
+    batches: scaled.cups,
+  };
+}
