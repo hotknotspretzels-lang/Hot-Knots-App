@@ -31,7 +31,7 @@ export const RECIPES: Recipe[] = [
     name: "Pretzel Knot Dough",
     description:
       "Standardized frozen dough knot recipe, scaled by knot count. Divide, shape, and blast-freeze as blanks — no proof, no par-bake. (No carbonate bath here — that's a truck step at the event, not dough prep.)",
-    unit: { label: "knot", grossWeightGrams: 113.3981, unitsPerOrder: 4, unitsPerBag: 345.4 },
+    unit: { label: "knot", grossWeightGrams: 283.4952, unitsPerOrder: 1, unitsPerBag: 138.16 },
     components: [
       { label: "Water (iced)", percentOfFlour: 55 },
       { label: "Butter, unsalted, softened", percentOfFlour: 7 },
@@ -40,9 +40,9 @@ export const RECIPES: Recipe[] = [
       { label: "Instant yeast", percentOfFlour: 1.2 },
     ],
     presets: [
-      { label: "1 order (4)", units: 4 },
+      { label: "1 order (1)", units: 1 },
       { label: "1 window batch (80)", units: 80 },
-      { label: "1 bag (345)", units: 345 },
+      { label: "1 bag (138)", units: 138 },
       { label: "500", units: 500 },
     ],
     defaultUnits: 80,
@@ -52,11 +52,12 @@ export const RECIPES: Recipe[] = [
       "Mix the dry: flour, salt, instant yeast.",
       "Add the softened butter.",
       "Add the brown sugar dissolved in the cold water. Mix to a stiff, developed dough.",
-      "Divide to 4 oz (113.40 g) pieces, shape into knots, and freeze as blanks — no proof, no par-bake.",
+      "Divide to 10 oz (283.50 g) pieces, shape into knots, and freeze as blanks — no proof, no par-bake.",
     ],
     notes: [
       "Baker's %: flour 100 / water 55 / butter 7 / brown sugar 7 / salt 2.5 / instant yeast 1.2. Batch factor (total dough ÷ flour) = 1.727.",
-      "1 knot = 4 oz (113.40 g) raw dough. 4 knots = 1 order (16 oz plate). Yield ≈ 345 knots / ≈ 86 orders per 50 lb flour bag.",
+      "1 knot = 10 oz (283.50 g) raw dough. 1 knot = 1 order. Yield ≈ 138 knots per 50 lb flour bag.",
+      "Taper only barely at the ends (even rope).",
       "No carbonate bath in this tool — bathing is a truck step at the event, not part of dough prep.",
     ],
   },
