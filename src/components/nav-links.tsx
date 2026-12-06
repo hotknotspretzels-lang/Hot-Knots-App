@@ -6,6 +6,7 @@ import {
   BookOpen,
   CalendarDays,
   ChartColumn,
+  ChartLine,
   ClipboardCheck,
   Inbox,
   ListChecks,
@@ -42,6 +43,7 @@ export const MORE_NAV: NavItem[] = [
   { href: "/inventory", label: "Inventory", icon: Package },
   { href: "/cookbook", label: "Cookbook", icon: BookOpen },
   { href: "/costs", label: "Costs", icon: Receipt },
+  { href: "/analytics", label: "Analytics", icon: ChartLine },
   { href: "/social", label: "Social", icon: Share2 },
   { href: "/email", label: "Email", icon: Mail },
 ];
