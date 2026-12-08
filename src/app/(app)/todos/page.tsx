@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { AddCategoryDialog } from "./add-category-dialog";
 import { AddItemForm } from "./add-item-form";
 import { DeleteCategoryButton } from "./delete-category-button";
+import { compareTodoItems } from "./todo-details";
 import { TodoItemRow } from "./todo-item-row";
 
 export default async function TodosPage() {
@@ -23,7 +24,7 @@ export default async function TodosPage() {
       .order("created_at", { ascending: true }),
   ]);
   const categoryList = (categories ?? []) as TodoCategory[];
-  const itemList = (items ?? []) as TodoItem[];
+  const itemList = ((items ?? []) as TodoItem[]).toSorted(compareTodoItems);
 
   const itemsByCategory = new Map<string, TodoItem[]>();
   for (const item of itemList) {

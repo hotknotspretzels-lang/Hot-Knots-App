@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { todoDetailsFromForm } from "./todo-details";
 
 export async function createTodoCategory(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
@@ -27,7 +28,27 @@ export async function createTodoItem(formData: FormData) {
   if (!title || !categoryId) return;
 
   const supabase = await createClient();
-  await supabase.from("todo_items").insert({ title, category_id: categoryId });
+  await supabase.from("todo_items").insert({
+    title,
+    category_id: categoryId,
+    ...todoDetailsFromForm(formData),
+  });
+  revalidatePath("/todos");
+}
+
+export async function updateTodoItem(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  if (!id || !title) return;
+
+  const supabase = await createClient();
+  await supabase
+    .from("todo_items")
+    .update({
+      title,
+      ...todoDetailsFromForm(formData),
+    })
+    .eq("id", id);
   revalidatePath("/todos");
 }
 
