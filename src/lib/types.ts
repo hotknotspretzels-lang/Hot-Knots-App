@@ -365,6 +365,14 @@ export interface TodoCategory {
   created_at: string;
 }
 
+export type TodoPriority = "high" | "medium" | "low";
+
+export const TODO_PRIORITY_LABELS: Record<TodoPriority, string> = {
+  high: "High",
+  medium: "Medium",
+  low: "Low",
+};
+
 export interface TodoItem {
   id: string;
   category_id: string;
@@ -372,6 +380,9 @@ export interface TodoItem {
   is_done: boolean;
   completed_at: string | null;
   created_at: string;
+  due_date: string | null;
+  priority: TodoPriority | null;
+  notes: string | null;
 }
 
 // Headcount and quantity columns still exist on checklists and checklist_items.
