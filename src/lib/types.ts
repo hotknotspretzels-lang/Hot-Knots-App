@@ -437,3 +437,174 @@ export interface Inquiry {
   is_read: boolean;
   created_at: string;
 }
+
+export type PriceLabel = "CONFIRMED" | "ESTIMATE";
+
+export type PriceBookCategory = "ingredient" | "topping" | "dip" | "packaging";
+
+export const PRICE_BOOK_CATEGORY_LABELS: Record<PriceBookCategory, string> = {
+  ingredient: "Ingredient",
+  topping: "Topping",
+  dip: "Dip",
+  packaging: "Packaging",
+};
+
+export type EventVerdict = "REPEAT" | "REPEAT WITH CHANGES" | "DROP";
+
+export interface SquareModifier {
+  name: string;
+  amount: number;
+  catalog_object_id?: string | null;
+}
+
+export interface SquareDiscount {
+  name: string;
+  amount: number;
+  catalog_object_id?: string | null;
+}
+
+export interface SquareOrder {
+  id: string;
+  square_order_id: string;
+  event_id: string | null;
+  location_id: string | null;
+  state: string;
+  currency: string;
+  total: number;
+  tax: number;
+  discount: number;
+  tip: number;
+  service_charge: number;
+  net: number;
+  created_at: string;
+  updated_at: string | null;
+  closed_at: string | null;
+  synced_at: string;
+}
+
+export interface SquareOrderLineItem {
+  id: string;
+  order_id: string;
+  square_uid: string | null;
+  menu_item_id: string | null;
+  catalog_object_id: string | null;
+  name: string;
+  variation_name: string | null;
+  quantity: number;
+  base_price: number;
+  gross: number;
+  discount_amount: number;
+  tax: number;
+  modifiers: SquareModifier[];
+  discounts: SquareDiscount[];
+  note: string | null;
+}
+
+export interface SquarePayment {
+  id: string;
+  square_payment_id: string;
+  order_id: string | null;
+  square_order_id: string | null;
+  status: string;
+  amount: number;
+  tip: number;
+  processing_fee: number;
+  refunds: number;
+  currency: string;
+  source_type: string | null;
+  created_at: string;
+  synced_at: string;
+}
+
+export interface PriceBookEntry {
+  id: string;
+  supplier: string | null;
+  item_number: string | null;
+  item_name: string;
+  category: PriceBookCategory;
+  pack_size: number;
+  pack_unit: string;
+  pack_price: number;
+  unit_cost: number;
+  unit: string;
+  price_date: string;
+  source: string | null;
+  label: PriceLabel;
+  created_at: string;
+}
+
+export interface MenuItemCostComponent {
+  name: string;
+  cost: number;
+  quantity?: number | null;
+  unit?: string | null;
+}
+
+export interface MenuItemCost {
+  id: string;
+  menu_item_id: string | null;
+  item: string;
+  components: MenuItemCostComponent[];
+  cost_per_order: number;
+  price: number;
+  food_cost_pct: number;
+  label: PriceLabel;
+  computed_at: string;
+}
+
+export interface EventResultUnit {
+  item: string;
+  units: number;
+  revenue?: number | null;
+}
+
+export interface EventResult {
+  id: string;
+  event_id: string;
+  day_date: string;
+  hours_on_site: number | null;
+  gross: number | null;
+  net: number | null;
+  orders: number | null;
+  avg_ticket: number | null;
+  sales_per_hour: number | null;
+  tips: number | null;
+  discounts: number | null;
+  refunds: number | null;
+  square_fees: number | null;
+  booth_fee: number | null;
+  food_cost: number | null;
+  food_cost_pct: number | null;
+  net_profit: number | null;
+  net_profit_per_hour: number | null;
+  units_json: EventResultUnit[];
+  knots_brought: number | null;
+  knots_sold: number | null;
+  verdict: EventVerdict | null;
+  verdict_note: string | null;
+  labels: Record<string, string>;
+  created_at: string;
+}
+
+export interface MonthlySummary {
+  id: string;
+  month: string;
+  revenue: number | null;
+  net: number | null;
+  food_cost_pct: number | null;
+  rankings: unknown;
+  menu_matrix: unknown;
+  actions: unknown;
+  created_at: string;
+}
+
+export interface PriceAlert {
+  id: string;
+  price_book_id: string | null;
+  item: string;
+  old_price: number | null;
+  new_price: number | null;
+  pct_change: number | null;
+  cost_per_knot_impact: number | null;
+  detected_at: string;
+}
