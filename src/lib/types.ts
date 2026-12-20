@@ -437,3 +437,89 @@ export interface Inquiry {
   is_read: boolean;
   created_at: string;
 }
+
+export type EventResultType =
+  | "corporate"
+  | "festival"
+  | "street_lot"
+  | "catering"
+  | "private"
+  | "private_catering"
+  | "farmers_market"
+  | "brewery_bar"
+  | "sporting_event"
+  | "other";
+
+export const EVENT_RESULT_TYPE_LABELS: Record<EventResultType, string> = {
+  corporate: "Corporate",
+  festival: "Festival",
+  street_lot: "Street / Lot",
+  catering: "Catering",
+  private: "Private",
+  private_catering: "Private Catering",
+  farmers_market: "Farmers Market",
+  brewery_bar: "Brewery / Bar",
+  sporting_event: "Sporting Event",
+  other: "Other",
+};
+
+export type CostFigureStatus = "confirmed" | "estimate";
+
+export type EventVerdict = "repeat" | "repeat_with_changes" | "drop";
+
+export const EVENT_VERDICT_LABELS: Record<EventVerdict, string> = {
+  repeat: "Repeat",
+  repeat_with_changes: "Repeat with changes",
+  drop: "Drop",
+};
+
+export interface EventResult {
+  id: string;
+  event_id: string | null;
+  event_day_id: string | null;
+  spot_key: string;
+  spot_name: string;
+  event_type: EventResultType;
+  event_date: string;
+  event_name: string;
+  scheduled_start: string | null;
+  scheduled_end: string | null;
+  scheduled_hours: number | null;
+  actual_hours: number | null;
+  orders: number | null;
+  card_orders: number | null;
+  cash_orders: number | null;
+  gross_sales: number | null;
+  net_sales: number | null;
+  discounts: number | null;
+  tax: number | null;
+  tips: number | null;
+  refunds: number | null;
+  square_fees: number | null;
+  booth_fee: number | null;
+  booth_fee_status: CostFigureStatus | null;
+  booth_fee_note: string | null;
+  food_pkg_cost: number | null;
+  food_cost_pct: number | null;
+  food_cost_status: CostFigureStatus | null;
+  net_profit: number | null;
+  net_profit_per_hour: number | null;
+  sales_per_hour: number | null;
+  avg_ticket: number | null;
+  first_sale: string | null;
+  last_sale: string | null;
+  active_sales_window_hours: number | null;
+  units_sold: Record<string, number>;
+  addon_units: number | null;
+  addon_revenue: number | null;
+  best_seller: string | null;
+  knots_brought: number | null;
+  knots_wasted: number | null;
+  verdict: EventVerdict | null;
+  verdict_note: string | null;
+  flags: string[];
+  source: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
