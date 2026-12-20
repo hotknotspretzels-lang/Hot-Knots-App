@@ -6,6 +6,9 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Legend,
+  Line,
+  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -101,6 +104,52 @@ export function BarStat({
             />
             <Bar dataKey={dataKey} fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
           </BarChart>
+        </ChartPlot>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function LineStat({
+  title,
+  data,
+  lines,
+}: {
+  title: string;
+  data: Record<string, string | number | null>[];
+  lines: { key: string; label: string; color?: string }[];
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+          {title}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="h-64">
+        <ChartPlot>
+          <LineChart data={data}>
+            <CartesianGrid stroke="var(--border)" vertical={false} />
+            <XAxis dataKey="label" tick={{ fontSize: 11 }} />
+            <YAxis yAxisId="left" tick={{ fontSize: 12 }} />
+            {lines.length > 1 ? (
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
+            ) : null}
+            <Tooltip />
+            <Legend />
+            {lines.map((line, index) => (
+              <Line
+                key={line.key}
+                yAxisId={index === 0 ? "left" : "right"}
+                type="monotone"
+                dataKey={line.key}
+                name={line.label}
+                stroke={line.color ?? COLORS[index % COLORS.length]}
+                strokeWidth={2.4}
+                dot={{ r: 3 }}
+              />
+            ))}
+          </LineChart>
         </ChartPlot>
       </CardContent>
     </Card>

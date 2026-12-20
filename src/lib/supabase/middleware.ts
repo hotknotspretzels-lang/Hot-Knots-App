@@ -3,7 +3,17 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC_PATHS = ["/login"];
 
+function isPreviewPath(pathname: string) {
+  const enabled =
+    process.env.NODE_ENV !== "production" || process.env.EVENTS_PREVIEW === "1";
+  return enabled && pathname.startsWith("/dev/events-preview");
+}
+
 export async function updateSession(request: NextRequest) {
+  if (isPreviewPath(request.nextUrl.pathname)) {
+    return NextResponse.next({ request });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
