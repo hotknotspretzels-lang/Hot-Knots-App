@@ -5,17 +5,12 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   CalendarDays,
-  ChartColumn,
   ClipboardCheck,
-  Inbox,
   ListChecks,
   Mail,
-  Package,
-  Receipt,
   Share2,
   Tent,
   Users,
-  UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -29,19 +24,14 @@ export type NavItem = {
 
 export const PRIMARY_NAV: NavItem[] = [
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
-  { href: "/sales", label: "Sales", icon: ChartColumn },
-  { href: "/prep", label: "Prep", icon: UtensilsCrossed },
+  { href: "/cookbook", label: "Cookbook", icon: BookOpen },
   { href: "/events", label: "Events", icon: Tent },
+  { href: "/todos", label: "To-Do", icon: ListChecks },
 ];
 
 export const MORE_NAV: NavItem[] = [
-  { href: "/todos", label: "To-Do", icon: ListChecks },
   { href: "/checklists", label: "Checklists", icon: ClipboardCheck },
   { href: "/contacts", label: "Contacts", icon: Users },
-  { href: "/inquiries", label: "Inquiries", icon: Inbox },
-  { href: "/inventory", label: "Inventory", icon: Package },
-  { href: "/cookbook", label: "Cookbook", icon: BookOpen },
-  { href: "/costs", label: "Costs", icon: Receipt },
   { href: "/social", label: "Social", icon: Share2 },
   { href: "/email", label: "Email", icon: Mail },
 ];
