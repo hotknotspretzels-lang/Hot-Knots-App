@@ -7,14 +7,11 @@ import {
   CalendarDays,
   ClipboardCheck,
   ListChecks,
-  Mail,
-  Share2,
   Tent,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SectionLabel } from "@/components/section-label";
 
 export type NavItem = {
   href: string;
@@ -22,18 +19,13 @@ export type NavItem = {
   icon: LucideIcon;
 };
 
-export const PRIMARY_NAV: NavItem[] = [
+export const APP_NAV: NavItem[] = [
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/cookbook", label: "Cookbook", icon: BookOpen },
   { href: "/events", label: "Events", icon: Tent },
   { href: "/todos", label: "To-Do", icon: ListChecks },
-];
-
-export const MORE_NAV: NavItem[] = [
   { href: "/checklists", label: "Checklists", icon: ClipboardCheck },
   { href: "/contacts", label: "Contacts", icon: Users },
-  { href: "/social", label: "Social", icon: Share2 },
-  { href: "/email", label: "Email", icon: Mail },
 ];
 
 export function isNavActive(pathname: string, href: string) {
@@ -72,17 +64,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav className="flex flex-col gap-1">
-      <SectionLabel className="px-3 pb-1">Daily</SectionLabel>
-      {PRIMARY_NAV.map((item) => (
-        <Item
-          key={item.href}
-          item={item}
-          active={isNavActive(pathname, item.href)}
-          onNavigate={onNavigate}
-        />
-      ))}
-      <SectionLabel className="px-3 pt-4 pb-1">Operations</SectionLabel>
-      {MORE_NAV.map((item) => (
+      {APP_NAV.map((item) => (
         <Item
           key={item.href}
           item={item}
